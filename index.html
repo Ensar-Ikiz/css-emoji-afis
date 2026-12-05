@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSS Emoji Şovu</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #14161f;
+      color: #f5f7ff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+      transition: background 0.5s ease;
+    }
+
+    /* Sayfa gövdesine bile emoji sınıfı verebiliriz */
+    body.🌌 {
+      background: radial-gradient(circle at top, #3b1d82, #090b12 75%);
+    }
+
+    .kart {
+      max-width: 430px;
+      width: 100%;
+      background: #1f2330;
+      border: 2px solid #353c52;
+      border-radius: 20px;
+      padding: 28px;
+      text-align: center;
+      transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Emojili sınıf aktif olunca kart tamamen dönüşüyor */
+    .kart.🚀 {
+      background: linear-gradient(135deg, #ff2a85, #ff8c00, #ffd000);
+      color: #111;
+      border-color: #fff;
+      transform: scale(1.05) rotate(-2deg);
+      box-shadow: 0 20px 60px rgba(255, 80, 140, 0.55);
+      animation: titreme 0.45s ease;
+    }
+
+    @keyframes titreme {
+      0% { transform: scale(1) rotate(0deg); }
+      25% { transform: scale(1.07) rotate(-3deg); }
+      50% { transform: scale(1.04) rotate(2deg); }
+      75% { transform: scale(1.08) rotate(-1deg); }
+      100% { transform: scale(1.05) rotate(-2deg); }
+    }
+
+    .ikon {
+      font-size: 3.5rem;
+      display: block;
+      margin-bottom: 12px;
+      transition: transform 0.4s ease;
+    }
+
+    .kart.🚀 .ikon {
+      transform: scale(1.35) rotate(15deg);
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: 1.4rem;
+    }
+
+    p {
+      margin: 0 0 22px;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      opacity: 0.92;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px 18px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      background: #6c5ce7;
+      color: #fff;
+    }
+
+    .kart.🚀 button {
+      background: #11131a;
+      color: #ffd000;
+    }
+
+    code {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: rgba(0, 0, 0, 0.25);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <div id="kart" class="kart">
+    <span id="ikon" class="ikon">😴</span>
+    <h1 id="baslik">Sıradan Stil</h1>
+    <p id="aciklama">Şu an tamamen düz ve sakin bir kart duruyor. Butona basınca <strong>.🚀</strong> sınıfı devreye girecek.</p>
+    <button id="btn" type="button">🚀 Roket Modunu Aç</button>
+    <br />
+    <code id="durum">Sınıf: (yok)</code>
+  </div>
+
+  <script>
+    const kart = document.getElementById("kart");
+    const ikon = document.getElementById("ikon");
+    const baslik = document.getElementById("baslik");
+    const aciklama = document.getElementById("aciklama");
+    const btn = document.getElementById("btn");
+    const durum = document.getElementById("durum");
+
+    btn.addEventListener("click", () => {
+      const aktif = kart.classList.toggle("🚀");
+      document.body.classList.toggle("🌌", aktif);
+
+      if (aktif) {
+        ikon.textContent = "🚀";
+        baslik.textContent = ".🚀 CSS Sınıfı Çalıştı!";
+        aciklama.textContent = "Arka plan, renkler, gölge ve eğim tamamen CSS'teki .🚀 kuralından geliyor.";
+        btn.textContent = "😴 Normal Moda Dön";
+        durum.textContent = "Aktif CSS sınıfı: .🚀";
+      } else {
+        ikon.textContent = "😴";
+        baslik.textContent = "Sıradan Stil";
+        aciklama.textContent = "Şu an tamamen düz ve sakin bir kart duruyor. Butona basınca .🚀 sınıfı devreye girecek.";
+        btn.textContent = "🚀 Roket Modunu Aç";
+        durum.textContent = "Sınıf: (yok)";
+      }
+    });
+  </script>
+</body>
+</html>
