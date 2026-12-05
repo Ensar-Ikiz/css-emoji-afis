@@ -14,8 +14,10 @@
       background: #14161f;
       color: #f5f7ff;
       display: flex;
+      flex-direction: column;
       justify-content: center;
       align-items: center;
+      gap: 18px;
       min-height: 100vh;
       margin: 0;
       padding: 20px;
@@ -28,12 +30,12 @@
     }
 
     .kart {
-      max-width: 430px;
+      max-width: 440px;
       width: 100%;
       background: #1f2330;
       border: 2px solid #353c52;
       border-radius: 20px;
-      padding: 28px;
+      padding: 26px;
       text-align: center;
       transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -43,23 +45,23 @@
       background: linear-gradient(135deg, #ff2a85, #ff8c00, #ffd000);
       color: #111;
       border-color: #fff;
-      transform: scale(1.05) rotate(-2deg);
+      transform: scale(1.04) rotate(-2deg);
       box-shadow: 0 20px 60px rgba(255, 80, 140, 0.55);
       animation: titreme 0.45s ease;
     }
 
     @keyframes titreme {
       0% { transform: scale(1) rotate(0deg); }
-      25% { transform: scale(1.07) rotate(-3deg); }
-      50% { transform: scale(1.04) rotate(2deg); }
-      75% { transform: scale(1.08) rotate(-1deg); }
-      100% { transform: scale(1.05) rotate(-2deg); }
+      25% { transform: scale(1.06) rotate(-3deg); }
+      50% { transform: scale(1.03) rotate(2deg); }
+      75% { transform: scale(1.07) rotate(-1deg); }
+      100% { transform: scale(1.04) rotate(-2deg); }
     }
 
     .ikon {
-      font-size: 3.5rem;
+      font-size: 3.4rem;
       display: block;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       transition: transform 0.4s ease;
     }
 
@@ -68,21 +70,21 @@
     }
 
     h1 {
-      margin: 0 0 10px;
-      font-size: 1.4rem;
+      margin: 0 0 8px;
+      font-size: 1.35rem;
     }
 
     p {
-      margin: 0 0 22px;
-      font-size: 0.95rem;
+      margin: 0 0 20px;
+      font-size: 0.94rem;
       line-height: 1.5;
       opacity: 0.92;
     }
 
     button {
       width: 100%;
-      padding: 14px 18px;
-      font-size: 1.05rem;
+      padding: 13px 18px;
+      font-size: 1.02rem;
       font-weight: 700;
       border: none;
       border-radius: 12px;
@@ -96,29 +98,50 @@
       color: #ffd000;
     }
 
-    .canli-izleme {
-      margin-top: 18px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: rgba(0, 0, 0, 0.34);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      text-align: left;
-      font-size: 0.85rem;
-      line-height: 1.6;
-    }
-
-    .canli-baslik {
-      font-size: 0.75rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      opacity: 0.8;
-      margin-bottom: 4px;
-    }
-
-    .canli-izleme code {
+    /* Tarayıcı Inspect (Elements) görünümü */
+    .inspect-panel {
+      max-width: 440px;
+      width: 100%;
+      background: #0d1017;
+      color: #e6edf3;
+      border: 1px solid #30363d;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-weight: 700;
+      font-size: 0.78rem;
+      text-align: left;
+    }
+
+    .inspect-ust {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 12px;
+      background: #161b22;
+      border-bottom: 1px solid #30363d;
+      color: #8b949e;
+      font-size: 0.72rem;
+    }
+
+    .inspect-icerik {
+      padding: 12px;
+      line-height: 1.55;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .etiket { color: #79c0ff; }
+    .oznitelik { color: #d2a8ff; }
+    .deger { color: #a5d6ff; }
+    .emoji-vurgu { color: #ffd000; font-weight: 700; }
+    .stil-ozet {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed #30363d;
+      color: #8b949e;
+      font-size: 0.73rem;
     }
   </style>
 </head>
@@ -128,13 +151,15 @@
     <h1 id="baslik">Sıradan Stil</h1>
     <p id="aciklama">Şu an tamamen düz ve sakin bir kart duruyor. Butona basınca <strong>.🚀</strong> sınıfı devreye girecek.</p>
     <button id="btn" type="button">🚀 Roket Modunu Aç</button>
-
-    <div class="canli-izleme" aria-live="polite">
-      <div class="canli-baslik">Canlı sınıf izleme</div>
-      <div>body sınıfı: <code id="bodySinif">(yok)</code></div>
-      <div>kart sınıfı: <code id="kartSinif">class="kart"</code></div>
-    </div>
   </div>
+
+  <section class="inspect-panel" aria-label="Canlı DOM ve Stil İnceleme">
+    <div class="inspect-ust">
+      <span>Elements / Canlı DOM</span>
+      <span id="canliRozet">canlı okunuyor</span>
+    </div>
+    <div id="domCikti" class="inspect-icerik"></div>
+  </section>
 
   <script>
     const kart = document.getElementById("kart");
@@ -142,32 +167,83 @@
     const baslik = document.getElementById("baslik");
     const aciklama = document.getElementById("aciklama");
     const btn = document.getElementById("btn");
-    const bodySinif = document.getElementById("bodySinif");
-    const kartSinif = document.getElementById("kartSinif");
+    const domCikti = document.getElementById("domCikti");
 
-    function durumuGuncelle(aktif) {
+    function htmlKacis(metin) {
+      return metin
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function gercekDomuGoster() {
+      // Gerçek DOM'daki body ve #kart açılış etiketlerini doğrudan okuyoruz
+      const bodyAcilis = document.body.outerHTML.slice(0, document.body.outerHTML.indexOf(">") + 1);
+      const kartOuter = kart.outerHTML;
+      const kartAcilis = kartOuter.slice(0, kartOuter.indexOf(">") + 1);
+
+      // Tarayıcının o an uyguladığı gerçek hesaplanmış (computed) stilleri okuyoruz
+      const kartStil = getComputedStyle(kart);
+      const bodyStil = getComputedStyle(document.body);
+
+      const bodyRenkli = bodyAcilis
+        .replace("&lt;body", '<span class="etiket">&lt;body</span>')
+        .replace("&gt;", '<span class="etiket">&gt;</span>')
+        .replace("class=", '<span class="oznitelik">class</span>=')
+        .replace(/(&quot;[^&]*&quot;)/g, '<span class="emoji-vurgu">$1</span>');
+
+      const kartRenkli = htmlKacis(kartAcilis)
+        .replace("&lt;div", '<span class="etiket">&lt;div</span>')
+        .replace("&gt;", '<span class="etiket">&gt;</span>')
+        .replace("id=", '<span class="oznitelik">id</span>=')
+        .replace("class=", '<span class="oznitelik">class</span>=')
+        .replace(/(&quot;[^&]*&quot;)/g, '<span class="emoji-vurgu">$1</span>');
+
+      const bodyTemiz = bodyAcilis.startsWith("<body")
+        ? bodyAcilis.slice(0, bodyAcilis.indexOf(">") + 1)
+        : "<body>";
+      const bodyHtml = htmlKacis(bodyTemiz)
+        .replace("&lt;body", '<span class="etiket">&lt;body</span>')
+        .replace("&gt;", '<span class="etiket">&gt;</span>')
+        .replace("class=", '<span class="oznitelik">class</span>=')
+        .replace(/(&quot;[^&]*&quot;)/g, '<span class="emoji-vurgu">$1</span>');
+
+      domCikti.innerHTML =
+        `<div>${bodyHtml}</div>` +
+        `<div style="padding-left:14px;">${kartRenkli} ... <span class="etiket">&lt;/div&gt;</span></div>` +
+        `<div><span class="etiket">&lt;/body&gt;</span></div>` +
+        `<div class="stil-ozet">` +
+        `body.backgroundImage: ${bodyStil.backgroundImage === "none" ? bodyStil.backgroundColor : "radial-gradient(...)"}\n` +
+        `kart.transform: ${kartStil.transform}` +
+        `</div>`;
+    }
+
+    function arayuzuGuncelle(aktif) {
       if (aktif) {
         ikon.textContent = "🚀";
         baslik.textContent = ".🚀 CSS Sınıfı Çalıştı!";
         aciklama.textContent = "Arka plan, renkler, gölge ve eğim tamamen CSS'teki .🚀 kuralından geliyor.";
         btn.textContent = "😴 Normal Moda Dön";
-        bodySinif.textContent = 'class="🌌"';
-        kartSinif.textContent = 'class="kart 🚀"';
       } else {
         ikon.textContent = "😴";
         baslik.textContent = "Sıradan Stil";
         aciklama.textContent = "Şu an tamamen düz ve sakin bir kart duruyor. Butona basınca .🚀 sınıfı devreye girecek.";
         btn.textContent = "🚀 Roket Modunu Aç";
-        bodySinif.textContent = "(yok)";
-        kartSinif.textContent = 'class="kart"';
       }
+
+      // Animasyon/transition bittikten sonra da transform değerini yakalamak için kısa gecikmeyle tekrar okuyoruz
+      gercekDomuGoster();
+      setTimeout(gercekDomuGoster, 500);
     }
 
     btn.addEventListener("click", () => {
       const aktif = kart.classList.toggle("🚀");
       document.body.classList.toggle("🌌", aktif);
-      durumuGuncelle(aktif);
+      arayuzuGuncelle(aktif);
     });
+
+    gercekDomuGoster();
   </script>
 </body>
 </html>
