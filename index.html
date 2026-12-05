@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CSS Emoji Şovu</title>
   <style>
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       font-family: system-ui, -apple-system, sans-serif;
       background: #14161f;
@@ -92,13 +96,29 @@
       color: #ffd000;
     }
 
-    code {
-      display: inline-block;
-      margin-top: 16px;
-      padding: 6px 10px;
-      border-radius: 8px;
-      background: rgba(0, 0, 0, 0.25);
+    .canli-izleme {
+      margin-top: 18px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.34);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      text-align: left;
       font-size: 0.85rem;
+      line-height: 1.6;
+    }
+
+    .canli-baslik {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      opacity: 0.8;
+      margin-bottom: 4px;
+    }
+
+    .canli-izleme code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-weight: 700;
     }
   </style>
 </head>
@@ -108,8 +128,12 @@
     <h1 id="baslik">Sıradan Stil</h1>
     <p id="aciklama">Şu an tamamen düz ve sakin bir kart duruyor. Butona basınca <strong>.🚀</strong> sınıfı devreye girecek.</p>
     <button id="btn" type="button">🚀 Roket Modunu Aç</button>
-    <br />
-    <code id="durum">Sınıf: (yok)</code>
+
+    <div class="canli-izleme" aria-live="polite">
+      <div class="canli-baslik">Canlı sınıf izleme</div>
+      <div>body sınıfı: <code id="bodySinif">(yok)</code></div>
+      <div>kart sınıfı: <code id="kartSinif">class="kart"</code></div>
+    </div>
   </div>
 
   <script>
@@ -118,25 +142,31 @@
     const baslik = document.getElementById("baslik");
     const aciklama = document.getElementById("aciklama");
     const btn = document.getElementById("btn");
-    const durum = document.getElementById("durum");
+    const bodySinif = document.getElementById("bodySinif");
+    const kartSinif = document.getElementById("kartSinif");
 
-    btn.addEventListener("click", () => {
-      const aktif = kart.classList.toggle("🚀");
-      document.body.classList.toggle("🌌", aktif);
-
+    function durumuGuncelle(aktif) {
       if (aktif) {
         ikon.textContent = "🚀";
         baslik.textContent = ".🚀 CSS Sınıfı Çalıştı!";
         aciklama.textContent = "Arka plan, renkler, gölge ve eğim tamamen CSS'teki .🚀 kuralından geliyor.";
         btn.textContent = "😴 Normal Moda Dön";
-        durum.textContent = "Aktif CSS sınıfı: .🚀";
+        bodySinif.textContent = 'class="🌌"';
+        kartSinif.textContent = 'class="kart 🚀"';
       } else {
         ikon.textContent = "😴";
         baslik.textContent = "Sıradan Stil";
         aciklama.textContent = "Şu an tamamen düz ve sakin bir kart duruyor. Butona basınca .🚀 sınıfı devreye girecek.";
         btn.textContent = "🚀 Roket Modunu Aç";
-        durum.textContent = "Sınıf: (yok)";
+        bodySinif.textContent = "(yok)";
+        kartSinif.textContent = 'class="kart"';
       }
+    }
+
+    btn.addEventListener("click", () => {
+      const aktif = kart.classList.toggle("🚀");
+      document.body.classList.toggle("🌌", aktif);
+      durumuGuncelle(aktif);
     });
   </script>
 </body>
